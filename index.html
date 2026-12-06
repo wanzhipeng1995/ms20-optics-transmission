@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>光通过介质 · 无机材料的透光性:折射 · 色散 · 反射 · 吸收 · 散射 · 透光率 · 提高透光性</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 布局:页头 + 8 个步骤;主画布(全宽);副画布 | 本步讲解(要点 + 推理链 + 试一试);控制;名词解释;原理与公式。 */
+:root{
+  --bg:#F1F1F5; --surface:#FFFFFF; --surface-2:#F5F5F9; --ink:#191A24; --muted:#5E6072; --line:#D8D9E3;
+  --accent:#4C3FB8; --accent-ink:#FFFFFF; --accent-soft:#E7E4FA;
+  --atom:#3B3D52; --pos:#E03131; --neg:#1C7ED6; --wave:#4C3FB8; --c1:#E8590C; --c2:#2B8A3E; --c3:#C2255C; --gap:#E03131;
+  --grid:rgba(25,26,36,.08); --tick:rgba(25,26,36,.45); --pill:rgba(255,255,255,.93); --canvas:#FBFBFD;
+  --f-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:15px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0;font-weight:750}
+.lede{margin:6px 0 0;color:var(--muted);max-width:86ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.tab small{font-size:11.5px;color:var(--muted)}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;padding:10px 14px 8px;flex-wrap:wrap}
+.panel-head b{font-size:14px;font-weight:650}
+.panel-head span{font-size:12px;color:var(--muted)}
+.cv{position:relative;width:100%;background:var(--canvas)}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#aBox{aspect-ratio:2.5/1;min-height:240px}
+#bBox{aspect-ratio:1.3/1}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:13px;margin:0;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.lesson h3{margin:0;font-size:17px}
+.lesson p{margin:0;font-size:14.5px}
+.lesson ul,.lesson ol{margin:0;padding-left:20px;font-size:14px}
+.lesson li+li{margin-top:3px}
+.chain{border-left:3px solid var(--accent);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.chain .q{font-family:"Times New Roman",Times,serif;font-size:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;overflow-x:auto;white-space:nowrap}
+.chain .q small{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-left:8px}
+.try{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.try b{color:var(--accent)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 20px;align-items:end}
+.field{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.field label{font-size:13.5px}
+.field output{font-family:var(--f-num);font-size:13px;font-weight:600}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;border-radius:8px;padding:7px 12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.read{font-family:var(--f-num);font-size:13.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+.term{border-bottom:1.5px dotted var(--accent);cursor:help}
+.tip{position:fixed;z-index:50;max-width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tip b{color:var(--accent)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gloss div{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--surface-2);font-size:13.5px}
+.gloss div b{display:block;color:var(--accent);margin-bottom:2px}
+details.theory{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details.theory>summary{cursor:pointer;padding:14px 16px;font-weight:650;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.theory>summary::-webkit-details-marker{display:none}
+details.theory>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details.theory[open]>summary::before{transform:rotate(45deg)}
+details.theory>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.tb{padding:0 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.tb h3{font-size:15px;margin:0 0 6px}
+.tb p{margin:0 0 8px}
+.eq{font-family:"Times New Roman",Times,serif;font-size:17px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0 10px;overflow-x:auto;white-space:nowrap}
+@media (max-width:900px){.pair,.tb{grid-template-columns:minmax(0,1fr)} #aBox{aspect-ratio:1.6/1} .tab{flex:1 1 calc(50% - 8px)}}
+</style>
+</head>
+<body>
+<style>
+.ctab{border-collapse:collapse;font-size:12.5px;width:100%;margin:6px 0}
+.ctab th,.ctab td{border:1px solid var(--line);padding:2px 6px;text-align:center}
+.ctab th{background:var(--surface-2);color:var(--muted);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">无机材料物理性能(清华·关振铎)第5章 5.1 光通过介质的现象 · 5.2 无机材料的透光性 · 交互演示</p>
+      <h1>光进入一块陶瓷或玻璃,一路上发生了什么</h1>
+      <p class="lede">光到达材料表面先<b>折射、反射</b>(折射率决定一切),进入后被<b>吸收</b>(朗伯特定律)、被气孔晶界<b>散射</b>,剩下的才是透过的光。本页把 5.1–5.2 串成一条线:折射率由什么决定 → 双折射与色散 → 菲涅耳反射 → 吸收窗口 → 散射与粒径 → 透光率“总账” → 多晶双折射与气孔 → 怎样把氧化铝烧成透明陶瓷。每一步都可以拖滑块验证书中的数字。</p>
+    </div>
+    <div class="tabs" role="group" aria-label="步骤" id="tabs"></div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head"><b id="aTitle"></b><span id="aSub"></span></div>
+    <div class="cv" id="aBox"><canvas id="cvA"></canvas></div>
+  </section>
+
+  <section class="pair">
+    <div class="panel">
+      <div class="panel-head"><b id="bTitle"></b><span id="bSub"></span></div>
+      <div class="cv" id="bBox"><canvas id="cvB"></canvas></div>
+    </div>
+    <div class="card lesson" id="lesson"></div>
+  </section>
+
+  <section class="card">
+    <h2>控制</h2>
+    <div class="ctl" id="ctl"></div>
+    <div class="btns" id="btns"></div>
+    <div class="read" id="read" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>名词解释(正文里带虚线下划线的词可以点开)</h2>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <details class="theory">
+    <summary>本页公式汇总<span>折射 · 反射 · 吸收 · 散射 · 透光率</span></summary>
+    <div class="tb">
+      <section><h3>折射与色散</h3><div class="eq">n = c/v = √(εμ) ≈ √ε;n₂₁ = sin i / sin r = v₁/v₂ = n₂/n₁
+洛伦兹–洛伦兹:(n²−1)/(n²+2) = 4πNα/3(N 单位体积极化单元数,α 极化率)
+色散系数(阿贝数):ν = (n_D − 1)/(n_F − n_C);消色差双透镜 φ₁/ν₁ + φ₂/ν₂ = 0</div></section>
+      <section><h3>反射与吸收</h3><div class="eq">R_s = sin²(i−r)/sin²(i+r),R_p = tan²(i−r)/tan²(i+r);垂直入射 m = ((n₂₁−1)/(n₂₁+1))²
+透过 (1−m)²,k 块平板 (1−m)^2k
+朗伯特:I = I₀e^(−αx);紫外吸收端 λ = hc/E_g = 1.24/E_g(μm,eV)
+红外谐振 ν = (1/2π)√(K(1/M_c + 1/M_a))</div></section>
+      <section><h3>散射与透光率</h3><div class="eq">I = I₀e^(−Sx);d > λ:S = KNπR² = 3KV/(4R);d &lt; λ/3(瑞利):S = 32π⁴R³V/λ⁴·((n₂₁²−1)/(n₂₁²+2))²
+d_max = 4.1λ/(2π(n₂₁−1));总透光率 I/I₀ = (1−m)² e^(−(α+S)x)
+晶界双折射:m = ((n_e/n_o−1)/(n_e/n_o+1))²,N = x/d,剩余光强 (1−m)^N</div></section>
+    </div>
+  </details>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2, PI = Math.PI, D2R = PI / 180;
+const GL = {
+  '折射率': 'n = c/v:光在真空中的速度与在材料中速度之比,永远大于 1。固体氧化物 n ≈ 1.3–2.7,硅酸盐玻璃 n ≈ 1.5–1.9。',
+  '相对折射率': 'n₂₁ = n₂/n₁ = sin i / sin r = v₁/v₂:光从介质 1 进入介质 2 时入射角正弦与折射角正弦之比。',
+  '双折射': '光进入非立方晶体时分成两束:常光(o,折射率 n_o,各方向相同)和非常光(e,折射率随方向变化)。立方晶体和玻璃没有双折射。',
+  '光轴': '晶体中不发生双折射的特殊方向,沿光轴传播的光 o、e 速度相同。',
+  '色散': '材料折射率随光的波长而变的现象,短波(蓝紫)折射率大于长波(红)。',
+  '阿贝数': '色散系数 ν = (n_D − 1)/(n_F − n_C),n_D、n_F、n_C 分别是钠 D 线(589.3 nm)、氢 F 线(486.1 nm)、氢 C 线(656.3 nm)的折射率;ν 越大色散越小。',
+  '全反射': '光从高折射率介质射向低折射率介质,入射角大于临界角 arcsin(n₂/n₁) 时折射光消失、全部反射;光导纤维靠它传光。',
+  '反射系数': 'm = W′/W,反射光能量占入射光能量的比例;垂直入射时 m = ((n₂₁−1)/(n₂₁+1))²。(1−m) 叫透射系数。',
+  '布儒斯特角': '入射角满足 tan i = n₂₁ 时平行于入射面的振动完全不反射,反射光变成纯垂直偏振。',
+  '朗伯特定律': 'I = I₀e^(−αx):光强随厚度指数衰减,α 为吸收系数。',
+  '吸收系数': 'α,单位 cm⁻¹,取决于材料性质和光的波长:空气约 10⁻⁵,玻璃约 10⁻²,金属可达 10⁴–10⁵ cm⁻¹。',
+  '禁带宽度': 'E_g:电介质价带(满带)与导带间的能量间隔,一般约 10 eV;光子能量大于 E_g 时电子被激发,吸收骤增(紫外吸收端)。',
+  '紫外吸收端': '光子能量达到 E_g 时吸收系数骤然增大的波长位置 λ = hc/E_g;E_g 越大该波长越短,可见光透明范围越宽。',
+  '选择吸收': '同一物质对某一波长吸收系数非常大、对另一波长非常小的现象,使透明材料呈现颜色;各波长吸收程度相同则为均匀吸收(灰到黑)。',
+  '散射系数': 'S,单位 cm⁻¹(书中单位 mm⁻¹ 同理),与散射质点的大小、数量及质点与基体的相对折射率有关;光强 I = I₀e^(−Sx)。',
+  '瑞利散射': '散射质点直径远小于波长(d < λ/3)时的散射,S ∝ R³V/λ⁴,波长越短散射越强(天空是蓝的)。',
+  '透光率': '光通过材料后剩余光能占入射光能的百分比,是吸收、散射和界面反射的综合结果。',
+  '洛伦兹–洛伦兹公式': '(n²−1)/(n²+2) = 4πNα/3,把折射率与单位体积极化单元数 N 和极化率 α 联系起来:离子半径越大、密度越大,n 越大。',
+  '尖晶石': 'MgO·Al₂O₃,在氧化铝中掺 MgO 烧结时在晶界生成,n = 1.72,略低于 Al₂O₃ 的 1.76。',
+  '热压': '加压同时烧结,有利于排除气孔,热等静压效果更好;热锻还能使晶粒光轴趋于平行。'
+};
+$('gloss').innerHTML = Object.entries(GL).map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('');
+const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) { const t = el.dataset.t; tip.innerHTML = `<b>${t}</b><br>${GL[t] || ''}`; tip.hidden = false; const r = el.getBoundingClientRect(); const tw = tip.offsetWidth, th = tip.offsetHeight; let x = Math.min(window.innerWidth - tw - 12, Math.max(12, r.left)); let y = r.bottom + 6; if (y + th > window.innerHeight - 8) y = r.top - th - 6; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tipFor = el; }
+document.addEventListener('mouseover', e => { const el = e.target.closest('.term'); if (el) showTip(el); });
+document.addEventListener('mouseout', e => { const el = e.target.closest('.term'); if (el && tipFor === el) { tip.hidden = true; tipFor = null; } });
+document.addEventListener('click', e => { const el = e.target.closest('.term'); if (el) { if (tipFor === el && !tip.hidden) { tip.hidden = true; tipFor = null; } else showTip(el); } else if (!e.target.closest('.tip')) { tip.hidden = true; tipFor = null; } });
+
+const T = (w, l) => `<span class="term" data-t="${w}">${l || w}</span>`;
+/* ================= 画布工具 ================= */
+let C = {};
+const VARS = ['bg','surface','surface-2','ink','muted','line','accent','atom','pos','neg','wave','c1','c2','c3','gap','grid','tick','pill','canvas','f-ui','f-num'];
+function readColors() { const cs = getComputedStyle(document.documentElement); VARS.forEach(v => C[v] = cs.getPropertyValue('--' + v).trim()); }
+const cvs = {}; let dpr = 1;
+function setup(id) { const c = $(id); cvs[id] = { c, g: c.getContext('2d'), w: 0, h: 0 }; new ResizeObserver(() => { const r = c.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); Object.assign(cvs[id], { w: r.width, h: r.height }); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }).observe(c.parentElement); }
+['cvA', 'cvB'].forEach(setup);
+function begin(id) { const o = cvs[id]; o.g.setTransform(dpr, 0, 0, dpr, 0, 0); o.g.clearRect(0, 0, o.w, o.h); return o; }
+function arrow(g, x1, y1, x2, y2, col, lw = 2.2) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  const a = Math.atan2(y2 - y1, x2 - x1), hs = Math.min(9, L * .45);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - Math.cos(a) * hs * .8, y2 - Math.sin(a) * hs * .8); g.stroke();
+  g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .45) * hs, y2 - Math.sin(a - .45) * hs); g.lineTo(x2 - Math.cos(a + .45) * hs, y2 - Math.sin(a + .45) * hs); g.closePath(); g.fill();
+}
+function pill(g, txt, x, y, col, align = 'center', size = 12) {
+  g.font = `600 ${size}px ${C['f-ui']}`; const tw = g.measureText(txt).width + 10, h = size + 7;
+  const x0 = align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x;
+  g.fillStyle = C.pill; g.beginPath(); g.roundRect ? g.roundRect(x0, y - h / 2, tw, h, 4) : g.rect(x0, y - h / 2, tw, h); g.fill();
+  g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, x0 + 5, y + .5);
+}
+function txt(g, s, x, y, col, size = 12, align = 'center', base = 'middle', weight = 500) { g.font = `${weight} ${size}px ${C['f-ui']}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+// 通用坐标系
+function axes(g, W, H, o) {
+  const { x0, x1, y0, y1, L = 46, R = 14, T = 14, B = 30, xl = '', yl = '', xt = null } = o;
+  const pw = W - L - R, ph = H - T - B, X = x => L + (x - x0) / (x1 - x0) * pw, Y = y => T + ph - (y - y0) / (y1 - y0) * ph;
+  g.strokeStyle = C.grid; g.lineWidth = 1; g.font = `10.5px ${C['f-num']}`; g.fillStyle = C.muted;
+  const ys = niceStep((y1 - y0) / 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillText(+y.toFixed(2) + '', L - 5, Y(y)); }
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  if (xt) xt.forEach(([v, s]) => { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(s, X(v), T + ph + 5); });
+  else { const xs = niceStep((x1 - x0) / 6); for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) { g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), T + ph); g.stroke(); g.fillText(+x.toFixed(2) + '', X(x), T + ph + 5); } }
+  g.strokeStyle = C.tick; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+  g.fillStyle = C.muted; g.font = `11px ${C['f-ui']}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(yl, L + 5, T + 2);
+  g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(xl, L + pw - 4, T + ph - 3);
+  return { X, Y, L, T, pw, ph };
+}
+function curve(g, fn, a, b, X, Y, col, lw = 2, dash = [], n = 300) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = fn(x); i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)); } g.stroke(); g.setLineDash([]); }
+
+
+const P = { t: 0, na1: 1.0, nb1: 1.5, ang1: 40, N2: 22.05, a2: 2.97, no3: 1.658, ne3: 1.486, ang3: 40, A4: 1.5, B4: 4.3, i4: 49, n5: 1.5, ang5: 40, k5: 5, ng5: 1.5, la6: -2, lx6: 0, eg6: 9.6, kk6: 22, mc6: 23, ma6: 35.5, lam7: 0.6, n7: 1.76, V7: 1, ld7: 0, n8: 1.5, lA8: -2, lS8: -2, x8: 3, no9: 1.760, ne9: 1.768, ld9: 1, x9: 2, V10: 0.2, lR10: 0.3, x10: 3, ns10: 1.72 };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3), f0 = v => (+v).toFixed(0);
+const sci = v => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / Math.pow(10, e); return Math.abs(e) < 3 ? (+v.toPrecision(3)) + '' : m.toFixed(2) + '×10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
+const g0 = document.createElement('canvas').getContext('2d');
+function alpha(col, a) { g0.fillStyle = col; const c = g0.fillStyle; if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; } return c.replace(/rgba?\(([^)]*)\)/, (m, s) => `rgba(${s.split(',').slice(0, 3).join(',')},${a})`); }
+function dot(g, x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+function ln(g, x1, y1, x2, y2, col, lw = 1.5, dash = []) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); }
+function poly(g, pts, col, lw = 1.5, close = false, fill = null, dash = []) { if (!pts.length) return; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (col) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.stroke(); g.setLineDash([]); } }
+function wl2rgb(w) { let r = 0, gg = 0, b = 0; if (w < 440) { r = -(w - 440) / 60; b = 1; } else if (w < 490) { gg = (w - 440) / 50; b = 1; } else if (w < 510) { gg = 1; b = -(w - 510) / 20; } else if (w < 580) { r = (w - 510) / 70; gg = 1; } else if (w < 645) { r = 1; gg = -(w - 645) / 65; } else { r = 1; } return `rgb(${Math.round(r * 230)},${Math.round(gg * 200)},${Math.round(b * 230)})`; }
+const mNorm = n => { const r = Math.max(n, 1 / n); return Math.pow((r - 1) / (r + 1), 2); };   // 垂直入射反射系数
+const STEPS = [];
+
+/* ===================== ① 折射与全反射 ===================== */
+function refractGeom(n1, n2, a) { const s = n1 * Math.sin(a * D2R) / n2; return s > 1 ? null : Math.asin(s) / D2R; }
+STEPS.push({ tab: ['① 折射 · 全反射', 'n = c/v · 斯涅耳'], aT: '光从介质 1 射到介质 2 的界面:反射 + 折射', aS: '改变两种介质的 n 和入射角;从高 n 射向低 n 时,超过临界角折射光消失(全反射)', bT: '光导纤维:全反射把光“关”在芯里', bS: '芯折射率大于包层 → 光在侧壁反复全反射;数值孔径 NA = √(n芯² − n包²) 决定接收角',
+  enter() { P.na1 = 1.0; P.nb1 = 1.5; P.ang1 = 40; syncCtl(); },
+  ctl: [['na1', '介质 1(上)折射率 n₁', 1.0, 2.7, 0.01, f2], ['nb1', '介质 2(下)折射率 n₂', 1.0, 2.7, 0.01, f2], ['ang1', '入射角 i / °', 0, 89, 1, v => v + '°']],
+  lesson() { const r = refractGeom(P.na1, P.nb1, P.ang1), crit = P.na1 > P.nb1 ? Math.asin(P.nb1 / P.na1) / D2R : null, nc = Math.max(P.na1, P.nb1), ncl = Math.min(P.na1, P.nb1), NA = Math.sqrt(nc * nc - ncl * ncl);
+    return `<h3>① ${T('折射率')}与折射定律(5.1.1)</h3>
+<p>光从真空进入较致密的透明材料,传播速度降低。光在真空与材料中的速度之比定义为材料的折射率 n = c/v(5.1)。光从材料 1 经界面进入材料 2 时,入射角 i、折射角 r 与两种材料折射率的关系为 ${T('相对折射率', 'n₂₁')} = sin i / sin r = v₁/v₂ = n₂/n₁(5.2)。介质折射率永远大于 1:空气 1.0003,固体氧化物 1.3–2.7,硅酸盐玻璃 1.5–1.9。</p>
+<p>当光从<b>高 n 射向低 n</b>,折射角大于入射角;入射角增大到 arcsin(n₂/n₁) 时折射角达到 90°,再大就没有折射光,能量全部返回介质 1——这就是${T('全反射')}。书中 5.3 节提到玻璃纤维作为通信光导管时,有赖于光束的全内反射(用可变折射率的玻璃或涂层实现)。</p>
+<div class="eq">n₁ = ${f2(P.na1)},n₂ = ${f2(P.nb1)},i = ${P.ang1}°:${r === null ? '<b>全反射</b>(i 超过临界角 ' + (crit ? crit.toFixed(1) : '—') + '°)' : '折射角 r = ' + r.toFixed(1) + '°' + (crit ? ';临界角 = ' + crit.toFixed(1) + '°' : '')}
+光纤:NA = √(${f2(nc)}² − ${f2(ncl)}²) = ${f3(NA)}${NA >= 1 ? ' ≥ 1:空气中任意角入射端面都能被导入' : ',空气中最大入射角 ' + (Math.asin(NA) / D2R).toFixed(1) + '°'}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cx = W / 2, cy = H / 2, L = Math.min(W * 0.45, H * 0.46), a = P.ang1 * D2R, r = refractGeom(P.na1, P.nb1, P.ang1);
+    g.fillStyle = alpha(C.c2, 0.10 + 0.04 * (P.nb1 - 1)); g.fillRect(0, cy, W, H - cy); ln(g, 0, cy, W, cy, C.ink, 1.5); ln(g, cx, cy - L, cx, cy + L, C.muted, 1, [4, 3]);
+    const hx = cx - L * Math.sin(a), hy = cy - L * Math.cos(a); arrow(g, hx, hy, cx - 2 * Math.sin(a), cy - 2 * Math.cos(a), C.accent, 3);
+    arrow(g, cx, cy, cx + L * Math.sin(a), cy - L * Math.cos(a), alpha(C.gap, r === null ? 1 : 0.55), r === null ? 3 : 1.8);
+    if (r !== null) arrow(g, cx, cy, cx + L * Math.sin(r * D2R), cy + L * Math.cos(r * D2R), C.c3, 3);
+    txt(g, `n₁ = ${f2(P.na1)}`, 14, 18, C.ink, 13, 'left', 'middle', 700); txt(g, `n₂ = ${f2(P.nb1)}`, 14, cy + 20, C.ink, 13, 'left', 'middle', 700);
+    pill(g, `i = ${P.ang1}°`, cx - L * Math.sin(a) * 0.55 - 30, cy - L * Math.cos(a) * 0.55, C.accent); if (r !== null) pill(g, `r = ${r.toFixed(1)}°`, cx + L * Math.sin(r * D2R) * 0.6 + 36, cy + L * Math.cos(r * D2R) * 0.6, C.c3); else pill(g, '全反射', cx + L * 0.5, cy + 30, C.gap, 'center', 13); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, nc = Math.max(P.na1, P.nb1), ncl = Math.min(P.na1, P.nb1), y0 = H * 0.3, y1 = H * 0.7, th = P.ang1 * D2R, sr = Math.sin(th) / nc;
+    g.fillStyle = alpha(C.c2, 0.18); g.fillRect(24, y0, W - 48, y1 - y0); g.fillStyle = alpha(C.muted, 0.12); g.fillRect(24, y0 - 20, W - 48, 20); g.fillRect(24, y1, W - 48, 20); txt(g, `包层 n = ${f2(ncl)}`, 30, y0 - 10, C.muted, 11.5, 'left'); txt(g, `芯 n = ${f2(nc)}`, W / 2, (y0 + y1) / 2 - 4, alpha(C.ink, 0.5), 12, 'center');
+    const rr = Math.asin(clamp(sr, 0, 1)), cr = Math.cos(rr); const tir = cr >= ncl / nc; let x = 24, y = (y0 + y1) / 2, dy = Math.tan(rr) * 1 * (y1 - y0 > 0 ? 1 : 1), dir = 1; const pts = [[x, y]]; let ok = true; const slope = Math.tan(rr);
+    for (let k = 0; k < 40 && x < W - 24; k++) { const room = dir > 0 ? y1 - y : y - y0, dx = slope > 1e-4 ? room / slope : 1e9; if (x + dx >= W - 24) { pts.push([W - 24, y + dir * slope * (W - 24 - x)]); break; } x += dx; y += dir * room; pts.push([x, y]); if (!tir) { ok = false; break; } dir = -dir; }
+    poly(g, pts, C.accent, 3); dot(g, 24, (y0 + y1) / 2, 4, C.accent); if (!ok) { const [lx, ly] = pts[pts.length - 1]; arrow(g, lx, ly, lx + 40, ly + (ly > (y0 + y1) / 2 ? 50 : -50), C.gap, 2.5); pill(g, '侧壁漏光', lx + 10, ly + (ly > (y0 + y1) / 2 ? 66 : -66), C.gap); } else pill(g, '全反射传输', W - 80, H - 16, C.c3);
+    txt(g, `端面入射角 ${P.ang1}° → 芯内 ${(rr / D2R).toFixed(1)}°,侧壁入射角 ${(90 - rr / D2R).toFixed(1)}°,临界角 ${(Math.asin(ncl / nc) / D2R).toFixed(1)}°`, W / 2, H - 38, C.ink, 12, 'center'); }
+});
+
+/* ===================== ② 折射率由什么决定 ===================== */
+const nLL = (N, a) => { const F = clamp(4 * PI * N * a / 3, 0, 0.97); return Math.sqrt((1 + 2 * F) / (1 - F)); };
+const POLY = [['石英玻璃', 2.20, 1.46], ['鳞石英', 2.27, 1.47], ['方石英', 2.32, 1.49], ['石英', 2.65, 1.55]];
+STEPS.push({ tab: ['② 折射率由什么决定', '离子半径 · 密度 · 同质异构'], aT: '折射率 n 与单位体积极化单元数 N 的关系(洛伦兹–洛伦兹)', aS: '同样的 SiO₂(同一个 α),密度越大 n 越大;四个 SiO₂ 同质异构体点在曲线上,与书中数据对照', bT: '折射率与极化率 α(离子半径)的关系', bS: 'α 随离子半径迅速增大(约 ∝ r³),大离子(Pb²⁺ 等)使 n 升高;标出 Mg²⁺ / Y³⁺ / La³⁺ 的相对大小(示意)',
+  enter() { P.N2 = 22.05; P.a2 = 2.97; syncCtl(); },
+  ctl: [['N2', '极化单元数密度 N / (10⁻³ Å⁻³)', 5, 80, 0.05, f2], ['a2', '极化率 α / Å³', 0.5, 12, 0.01, f2]],
+  btn: [['SiO₂ 石英玻璃', () => { P.N2 = 22.05; P.a2 = 2.97; syncCtl(); }], ['石英(密度 ×1.2)', () => { P.N2 = 26.5; P.a2 = 2.97; syncCtl(); }], ['极化率 ×2(重离子)', () => { P.N2 = 22.05; P.a2 = 5.94; syncCtl(); }]],
+  lesson() { const n = nLL(P.N2 / 1000, P.a2), rows = POLY.map(([nm, rho, nb]) => { const N = rho / 60.08 * 0.6022, nn = nLL(N, 2.97); return `<tr><td>${nm}</td><td>${rho.toFixed(2)}</td><td>${nb.toFixed(2)}</td><td>${nn.toFixed(2)}</td></tr>`; }).join('');
+    return `<h3>② 折射率的四个影响因素(5.1.1)</h3>
+<p>据麦克斯韦电磁波理论,光在介质中的速度 v = c/√(εμ),所以 n = √(εμ);对无机材料 μ ≈ 1,于是 n² ≈ ε(相对介电常数)。介电常数反映材料的极化,所以折射率由<b>谁被极化、有多少个被极化</b>决定。书中归纳为四方面:(1) <b>构成材料元素的离子半径</b>:大离子电子云易变形、极化率 α 大,n 大(PbS n = 3.912,SiCl₄ 仅 1.412;高铅玻璃 PbO 约 90% 时 n = 2.1);(2) <b>材料的结构、晶型和密度</b>:密度大、离子堆积紧,n 大;(3) <b>内应力</b>:有内应力的透明材料沿受拉主应力方向 n 大、受压方向 n 小;(4) <b>同质异构体</b>:高温晶型 n 小、低温晶型 n 大。</p>
+<p>定量地把这几条串起来的是${T('洛伦兹–洛伦兹公式')}(这是本页补充,书中第 (4) 点和掺 Y₂O₃ 一段用的就是它):(n²−1)/(n²+2) = 4πNα/3。其中 N 是单位体积极化单元数,α 是每个单元的极化率。下表用 α = 2.97 Å³(由石英玻璃 n = 1.46 反推,SiO₂ 当一个单元)只改变密度,预测同质异构体:</p>
+<table class="ctab"><tr><th>SiO₂ 形态</th><th>密度 g/cm³</th><th>书中 n</th><th>公式预测 n</th></tr>${rows}</table>
+<div class="eq">当前 N = ${f2(P.N2)}×10⁻³ Å⁻³,α = ${f2(P.a2)} Å³:4πNα/3 = ${(4 * PI * P.N2 / 1000 * P.a2 / 3).toFixed(3)} → <b>n = ${n.toFixed(3)}</b></div>
+<p>注:折射率还与波长有关(下一步色散),这里的 n 取可见光;表中密度是常见值,预测与书中数据偏差在 0.01–0.03,说明主要由密度决定。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 80, y0: 1, y1: 3, xl: 'N / (10⁻³ Å⁻³)', yl: 'n' });
+    curve(g, N => nLL(N / 1000, 2.97), 0, 80, ax.X, ax.Y, alpha(C.muted, 0.6), 2, [5, 3], 120); curve(g, N => nLL(N / 1000, P.a2), 0, 80, ax.X, ax.Y, C.accent, 3, [], 120);
+    POLY.forEach(([nm, rho, nb], i) => { const N = rho / 60.08 * 602.2; dot(g, ax.X(N), ax.Y(nb), 5, C.c3); txt(g, nm + ' ' + nb.toFixed(2), ax.X(N) - 8, ax.Y(nb) + 8 + (i % 2) * 16, C.c3, 11.5, 'right', 'top', 600); });
+    dot(g, ax.X(P.N2), ax.Y(nLL(P.N2 / 1000, P.a2)), 8, C.gap); txt(g, '灰虚线:α = 2.97(SiO₂);蓝线:当前 α', ax.X(79), ax.Y(1.12), C.muted, 11.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 12, y0: 1, y1: 3.5, xl: 'α / Å³', yl: 'n' }), N = P.N2 / 1000;
+    curve(g, a => nLL(N, a), 0.01, 12, ax.X, ax.Y, C.accent, 3, [], 120); dot(g, ax.X(P.a2), ax.Y(nLL(N, P.a2)), 8, C.gap);
+    const r0 = 0.65, ions = [['Mg²⁺ 0.65 Å', 0.65], ['Y³⁺ 0.93 Å', 0.93], ['La³⁺ 1.15 Å', 1.15]]; ions.forEach(([nm, r], i) => { const rel = Math.pow(r / r0, 3), xa = 1.2 * rel; ln(g, ax.X(xa), ax.Y(1), ax.X(xa), ax.Y(nLL(N, xa)), alpha(C.c2, 0.7), 1.5, [3, 3]); txt(g, nm + ` (α ×${rel.toFixed(1)})`, ax.X(xa) + 4, ax.Y(1.2) - i * 16, C.c2, 11, 'left', 'middle', 600); });
+    txt(g, '竖线:假设 Mg²⁺ 对应 α = 1.2,其余按 r³ 缩放(示意)', ax.X(11.8), ax.Y(3.35), C.muted, 11, 'right'); }
+});
+
+/* ===================== ③ 双折射 ===================== */
+const BIR = { '石英': [1.543, 1.552], '方解石': [1.658, 1.486], '刚玉 Al₂O₃': [1.760, 1.768], '金红石 TiO₂': [2.567, 2.854] };
+STEPS.push({ tab: ['③ 双折射', '常光 n_o · 非常光 n_e'], aT: '光进入单轴晶体分裂成 o 光和 e 光', aS: '两束光折射角不同(这里取光轴垂直于界面的近似);石英、刚玉几乎看不出,方解石、金红石很明显', bT: '非常光的折射率随传播方向 θ(与光轴夹角)变化', bS: 'n_e(θ) 从沿光轴时的 n_o 变到垂直光轴时的 n_e;两者之差就是双折射 Δn',
+  enter() { P.no3 = 1.658; P.ne3 = 1.486; P.ang3 = 40; syncCtl(); },
+  ctl: [['no3', '常光折射率 n_o', 1.3, 3, 0.001, f3], ['ne3', '非常光折射率 n_e', 1.3, 3, 0.001, f3], ['ang3', '入射角 / °', 0, 85, 1, v => v + '°']],
+  btn: Object.entries(BIR).map(([nm, [no, ne]]) => [nm, () => { P.no3 = no; P.ne3 = ne; syncCtl(); }]),
+  lesson() { const dn = P.ne3 - P.no3; return `<h3>③ ${T('双折射')}(5.1.1 之 2)</h3>
+<p>光进入除立方晶体以外的其它晶体时,一般会分为振动方向相互垂直、传播速度不同的两束光,它们的折射率也不同,这个现象称为双折射。其中一束遵守折射定律,折射率 ${T('双折射', 'n_o')} 不随入射方向变,称<b>常光</b>(o 光);另一束不遵守折射定律,折射率 n_e 随入射方向而变,称<b>非常光</b>(e 光)。沿${T('光轴')}方向传播的光不发生双折射。晶体的 n_o 和 n_e 的差就是双折射率。</p>
+<p>书中数据:石英 n_o = 1.543,n_e = 1.552;方解石 n_o = 1.658,n_e = 1.486;刚玉 n_o = 1.760,n_e = 1.768;金红石 n_o = 2.567,n_e = 2.854(后一对后面晶界散射的例题用到)。一般双折射率:<b>非等轴晶体沿光轴方向 n 最大</b>(原文表述);无机材料 n 的各向异性越大,多晶体晶界处的反射和散射越严重——这是第 ⑨ 步的主题。</p>
+<div class="eq">Δn = n_e − n_o = ${f3(dn)}(${dn > 0 ? '正晶体' : '负晶体'});垂直入射方向两束光速度比 v_o/v_e = ${(P.ne3 / P.no3).toFixed(3)}
+i = ${P.ang3}°:r_o = ${(Math.asin(Math.sin(P.ang3 * D2R) / P.no3) / D2R).toFixed(2)}°,r_e ≈ ${(Math.asin(Math.sin(P.ang3 * D2R) / P.ne3) / D2R).toFixed(2)}°(近似:把 n_e 当作该方向的折射率)</div>
+<p>注:光轴垂直界面时 o 光严格遵守折射定律,e 光的有效折射率还与它自己的传播方向有关,本页取极限值 n_e 做示意;玻璃和立方晶体(MgO、Y₂O₃ 等)没有双折射。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cx = W / 2, cy = H * 0.4, L = Math.min(W * 0.4, H * 0.5), a = P.ang3 * D2R;
+    g.fillStyle = alpha(C.c2, 0.15); g.fillRect(0, cy, W, H - cy); ln(g, 0, cy, W, cy, C.ink, 1.5); ln(g, cx, cy - L * 0.6, cx, H - 8, C.muted, 1, [4, 3]); txt(g, '光轴 ↓', cx + 6, H - 14, C.muted, 11.5, 'left');
+    arrow(g, cx - L * Math.sin(a), cy - L * Math.cos(a) * 0.9, cx - 2 * Math.sin(a), cy - 2 * Math.cos(a), C.accent, 3);
+    const ro = Math.asin(Math.sin(a) / P.no3), re = Math.asin(Math.sin(a) / P.ne3), Lh = H - cy - 14; arrow(g, cx, cy, cx + Math.tan(ro) * Lh, cy + Lh, C.c3, 2.6); arrow(g, cx, cy, cx + Math.tan(re) * Lh, cy + Lh, C.gap, 2.6);
+    pill(g, `o 光  n_o = ${f3(P.no3)}`, 12, cy + 28, C.c3, 'left', 12.5); pill(g, `e 光  n_e = ${f3(P.ne3)}`, 12, cy + 56, C.gap, 'left', 12.5); pill(g, `间距 ${(Math.abs(Math.tan(ro) - Math.tan(re)) * Lh).toFixed(0)} px`, W - 14, cy + 28, C.ink, 'right', 12); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, lo = Math.min(P.no3, P.ne3), hi = Math.max(P.no3, P.ne3), pad = Math.max(0.02, (hi - lo) * 0.4), ax = axes(g, W, H, { x0: 0, x1: 90, y0: lo - pad, y1: hi + pad, xl: '传播方向与光轴夹角 θ / °', yl: 'n' }), ne = th => 1 / Math.sqrt(Math.pow(Math.cos(th * D2R) / P.no3, 2) + Math.pow(Math.sin(th * D2R) / P.ne3, 2));
+    ln(g, ax.X(0), ax.Y(P.no3), ax.X(90), ax.Y(P.no3), C.c3, 2.5); curve(g, ne, 0, 90, ax.X, ax.Y, C.gap, 3, [], 90); txt(g, 'n_o(常数)', ax.X(88), ax.Y(P.no3) - 8, C.c3, 12, 'right', 'bottom', 700); txt(g, 'n_e(θ)', ax.X(88), ax.Y(P.ne3) + (P.ne3 > P.no3 ? -8 : 8), C.gap, 12, 'right', P.ne3 > P.no3 ? 'bottom' : 'top', 700); }
+});
+
+/* ===================== ④ 色散 ===================== */
+const nCau = (A, B, l) => A + B / (l * l);   // l:μm, B:μm²
+const GLASS = { '硼硅酸盐(冕)': [1.500, 4.3], '轻火石': [1.565, 7.0], '重火石': [1.620, 9.8] };
+function prismRays(A, B, iDeg) { const S = 120, bl = [-S / 2, S * 0.2887], br = [S / 2, S * 0.2887], ap = [0, -S * 0.5774]; return { bl, br, ap }; }
+STEPS.push({ tab: ['④ 色散与阿贝数', 'n(λ) · 棱镜 · 消色差'], aT: '折射率随波长变化 n(λ) = A + B/λ²(柯西近似)', aS: '三条竖线是 C(656.3 nm)、D(589.3 nm)、F(486.1 nm) 谱线;曲线越陡色散越大、阿贝数 ν 越小', bT: '白光通过棱镜被分开', bS: '短波折射率大、偏折大;色散大的玻璃分得更开。消色差镜头就是用两种 ν 不同的玻璃抵消它',
+  enter() { P.A4 = 1.5; P.B4 = 4.3; P.i4 = 49; syncCtl(); },
+  ctl: [['A4', 'A(长波极限折射率)', 1.3, 2.0, 0.005, f3], ['B4', 'B / 10⁻³ μm²(色散强弱)', 1, 20, 0.1, f1], ['i4', '棱镜入射角 / °', 30, 75, 1, v => v + '°']],
+  btn: Object.entries(GLASS).map(([nm, [A, B]]) => [nm, () => { P.A4 = A; P.B4 = B; syncCtl(); }]),
+  lesson() { const B = P.B4 / 1000, nD = nCau(P.A4, B, 0.5893), nF = nCau(P.A4, B, 0.4861), nC = nCau(P.A4, B, 0.6563), nu = (nD - 1) / (nF - nC), nu2 = 36, phi1 = nu / (nu - nu2), phi2 = -nu2 / (nu - nu2); return `<h3>④ ${T('色散')}(5.1.2)</h3>
+<p>材料的折射率随入射光频率(波长)变化的现象叫${T('色散')}。图 5.1 表明所有玻璃、晶体在可见光区的折射率随波长增大而减小(正常色散);在吸收带附近则反常。单片透镜因为色散,成像周围会环绕一圈色带(色差);克服办法是用不同牌号的光学玻璃分别磨成凸透镜和凹透镜组成复合镜头,就能消色差。</p>
+<p>实用中并不去确定完整的色散曲线,而是用三条谱线的折射率定义${T('阿贝数', '色散系数(阿贝数)')}:ν = (n_D − 1)/(n_F − n_C)(5.7),n_D、n_F、n_C 对应钠 D(5893 Å)、氢 F(4861 Å)、氢 C(6563 Å)。平均色散是 n_F − n_C。本页用柯西式 n = A + B/λ² 近似曲线(这是补充的近似,书里是实测曲线)。</p>
+<div class="eq">n_D = ${nD.toFixed(4)},n_F = ${nF.toFixed(4)},n_C = ${nC.toFixed(4)};平均色散 n_F − n_C = ${(nF - nC).toFixed(5)};<b>ν = ${nu.toFixed(1)}</b>(冕牌 ν ≈ 60,火石 ν ≈ 30–40)
+消色差双胶合(补充的薄透镜公式 φ₁/ν₁ + φ₂/ν₂ = 0):取火石 ν₂ = 36,总光焦度 φ = 1 时,当前玻璃做凸透镜 φ₁ = ${phi1.toFixed(2)},火石做凹透镜 φ₂ = ${phi2.toFixed(2)}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, B = P.B4 / 1000, nlo = nCau(P.A4, B, 0.7), nhi = nCau(P.A4, B, 0.4), pad = 0.01, ax = axes(g, W, H, { x0: 0.4, x1: 0.8, y0: Math.min(1.45, nlo - pad), y1: Math.max(1.6, nhi + pad), xl: '波长 λ / μm', yl: 'n' });
+    for (let w = 400; w < 800; w += 4) { g.fillStyle = alpha(wl2rgb(w), 0.35); g.fillRect(ax.X(w / 1000), ax.T, ax.X((w + 4) / 1000) - ax.X(w / 1000) + 0.6, ax.ph); }
+    Object.values(GLASS).forEach(([A, Bb]) => curve(g, l => nCau(A, Bb / 1000, l), 0.4, 0.8, ax.X, ax.Y, alpha(C.muted, 0.5), 1.4, [4, 3], 80)); curve(g, l => nCau(P.A4, B, l), 0.4, 0.8, ax.X, ax.Y, C.accent, 3.2, [], 100);
+    [[0.4861, 'F'], [0.5893, 'D'], [0.6563, 'C']].forEach(([l, nm]) => { ln(g, ax.X(l), ax.T, ax.X(l), ax.T + ax.ph, C.ink, 1, [3, 3]); dot(g, ax.X(l), ax.Y(nCau(P.A4, B, l)), 5, C.gap); txt(g, nm, ax.X(l), ax.T + 10, C.ink, 12.5, 'center', 'middle', 700); }); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, B = P.B4 / 1000, cx = W * 0.5, cy = H * 0.5, S = Math.min(W * 0.28, H * 0.52), BL = [cx - S / 2, cy + S * 0.2887], BR = [cx + S / 2, cy + S * 0.2887], AP = [cx, cy - S * 0.5774];
+    poly(g, [BL, BR, AP], C.muted, 1.6, true, alpha(C.c2, 0.13)); const nL = [0.866, 0.5], iL = P.i4 * D2R, beta = 30 * D2R - iL;
+    const M = [(BL[0] + AP[0]) / 2, (BL[1] + AP[1]) / 2], d0 = [Math.cos(beta), Math.sin(beta)], st = [M[0] - d0[0] * W * 0.34, M[1] - d0[1] * W * 0.34];
+    ln(g, st[0], st[1], M[0], M[1], C.ink, 3);
+    const ref = (d, nr, n1, n2) => { const ci = d[0] * nr[0] + d[1] * nr[1], si = Math.sqrt(Math.max(0, 1 - ci * ci)), st2 = n1 / n2 * si; if (st2 > 1) return null; const ct = Math.sqrt(1 - st2 * st2), k = n1 / n2; return [k * d[0] + (ct - k * ci) * nr[0], k * d[1] + (ct - k * ci) * nr[1]]; };
+    const ex = [BR[0] - AP[0], BR[1] - AP[1]], nR = [0.866, -0.5], nRi = [-0.866, 0.5]; void nRi;
+    for (let w = 400; w <= 700; w += 25) { const n = nCau(P.A4, B * 6, w / 1000) - (nCau(P.A4, B * 5, 0.5893) - P.A4) + (nCau(P.A4, B, 0.5893) - P.A4) * 0 , d1 = ref(d0, nL, 1, n); if (!d1) continue; const det = d1[0] * (-ex[1]) - d1[1] * (-ex[0]); if (Math.abs(det) < 1e-9) continue; const rx = AP[0] - M[0], ry = AP[1] - M[1], s = (rx * (-ex[1]) - ry * (-ex[0])) / det; const Q = [M[0] + s * d1[0], M[1] + s * d1[1]]; const d2 = ref(d1, nR, n, 1); ln(g, M[0], M[1], Q[0], Q[1], alpha(wl2rgb(w), 0.9), 1.8); if (d2) ln(g, Q[0], Q[1], Q[0] + d2[0] * W * 0.34, Q[1] + d2[1] * W * 0.34, wl2rgb(w), 2.4); }
+    txt(g, `ν = ${((nCau(P.A4, B, 0.5893) - 1) / (nCau(P.A4, B, 0.4861) - nCau(P.A4, B, 0.6563))).toFixed(1)}`, 14, 18, C.accent, 13, 'left', 'middle', 700); txt(g, '紫在下(偏折最大),红在上(色散夸大约 6 倍以便看清)', W - 12, H - 14, C.muted, 11.5, 'right'); }
+});
+
+/* ===================== ⑤ 反射 ===================== */
+function fres(n21, ideg) { const i = ideg * D2R; if (ideg < 0.01) { const m = Math.pow((n21 - 1) / (n21 + 1), 2); return [m, m, m]; } const s = Math.sin(i) / n21; if (s >= 1) return [1, 1, 1]; const r = Math.asin(s), Rs = Math.pow(Math.sin(i - r) / Math.sin(i + r), 2), Rp = Math.abs(i + r - PI / 2) < 1e-9 ? 0 : Math.pow(Math.tan(i - r) / Math.tan(i + r), 2); return [Rs, Rp, (Rs + Rp) / 2]; }
+STEPS.push({ tab: ['⑤ 界面反射(菲涅耳)', 'm = ((n₂₁−1)/(n₂₁+1))²'], aT: '反射系数随入射角:垂直振动 R_s、平行振动 R_p、自然光平均', aS: '垂直入射时只取决于相对折射率;R_p 在布儒斯特角降为 0;接近掠入射时全部反射', bT: '多块平板串联的透过率:空气隙 vs 胶合', bS: '每块玻璃两个界面各损失 m;用折射率相近的胶把平板粘起来,内部界面的 m 小得多',
+  enter() { P.n5 = 1.5; P.ang5 = 40; P.k5 = 5; P.ng5 = 1.5; syncCtl(); },
+  ctl: [['n5', '相对折射率 n₂₁(玻璃/空气)', 1.0, 3.0, 0.01, f2], ['ang5', '入射角 / °', 0, 89, 1, v => v + '°'], ['k5', '玻璃片数 k', 1, 20, 1, v => v], ['ng5', '胶的折射率', 1.0, 2.5, 0.01, f2]],
+  lesson() { const m = fres(P.n5, 0)[0], [Rs, Rp, Ra] = fres(P.n5, P.ang5), k = P.k5, Ta = Math.pow(1 - m, 2 * k), mg = mNorm(P.n5 / P.ng5), Tg = Math.pow(1 - m, 2) * Math.pow(1 - mg, 2 * (k - 1));
+    return `<h3>⑤ 界面反射(5.1.3)</h3>
+<p>光由介质 1 射到介质 2,在界面分成反射光和折射光,总能量守恒 W = W′ + W″。把光振动分成垂直入射面与平行入射面两个分量,菲涅耳推出 W′_⊥/W_⊥ = sin²(i−r)/sin²(i+r)(5.11),W′_∥/W_∥ = tan²(i−r)/tan²(i+r)(5.12)。自然光两个分量各占一半,总的反射比取两者平均。当入射角很小(垂直入射)时,${T('反射系数')} m = (n₂₁−1)²/(n₂₁+1)²(5.14)。</p>
+<p>结论:垂直入射时反射多少只取决于两介质的相对折射率;n₂₁ 越偏离 1 反射越严重,n₂₁ = 1 时没有反射损失。介质 1 是空气时 n₂₁ = n₂。书中例:n = 1.5 的玻璃,m = 0.04,透过一个界面 0.96,穿过两个界面 (1−m)² = 0.922,连续透过 k 块平板为 (1−m)^2k。陶瓷、玻璃折射率比空气大,反射损失严重;透镜组由许多块玻璃串联时更可观,因此常用折射率与玻璃相近的胶把它们粘起来:除最外和最内表面是玻璃/空气外,内部各界面都是玻璃/胶的小相对折射率。</p>
+<p>补充:入射角满足 tan i = n₂₁(${T('布儒斯特角')},此时 ${(Math.atan(P.n5) / D2R).toFixed(1)}°)时 R_p = 0,反射光变成纯垂直偏振光。</p>
+<div class="eq">垂直入射 m = ${(m * 100).toFixed(2)}%(单面),单片透过 (1−m)² = ${((1 - m) * (1 - m) * 100).toFixed(1)}%
+i = ${P.ang5}°:R_s = ${(Rs * 100).toFixed(2)}%,R_p = ${(Rp * 100).toFixed(2)}%,自然光 R = ${(Ra * 100).toFixed(2)}%
+${k} 片:空气隙 (1−m)^${2 * k} = <b>${(Ta * 100).toFixed(1)}%</b>;胶合(胶 n = ${f2(P.ng5)},内部 m′ = ${(mg * 100).toFixed(3)}%)= <b>${(Tg * 100).toFixed(1)}%</b></div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 90, y0: 0, y1: 1, xl: '入射角 / °', yl: '反射比 R' }), nn = P.n5; curve(g, a => fres(nn, a)[0], 0, 89.5, ax.X, ax.Y, C.c2, 2.4, [], 120); curve(g, a => fres(nn, a)[1], 0, 89.5, ax.X, ax.Y, C.gap, 2.4, [], 120); curve(g, a => fres(nn, a)[2], 0, 89.5, ax.X, ax.Y, C.accent, 3.2, [], 120);
+    const tb = Math.atan(nn) / D2R; ln(g, ax.X(tb), ax.T, ax.X(tb), ax.T + ax.ph, C.muted, 1, [4, 3]); txt(g, `布儒斯特角 ${tb.toFixed(1)}°`, ax.X(tb) - 4, ax.T + 12, C.muted, 11.5, 'right'); dot(g, ax.X(P.ang5), ax.Y(fres(nn, P.ang5)[2]), 7, C.ink);
+    txt(g, 'R_s 垂直分量', ax.X(30), ax.Y(0.55), C.c2, 12, 'left', 'middle', 700); txt(g, 'R_p 平行分量', ax.X(30), ax.Y(0.45), C.gap, 12, 'left', 'middle', 700); txt(g, '自然光平均', ax.X(30), ax.Y(0.35), C.accent, 12, 'left', 'middle', 700); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 1, x1: 20, y0: 0, y1: 1, xl: '玻璃片数 k', yl: '透过率' }), m = mNorm(P.n5), mg = mNorm(P.n5 / P.ng5);
+    curve(g, k => Math.pow(1 - m, 2 * k), 1, 20, ax.X, ax.Y, C.gap, 3, [], 60); curve(g, k => Math.pow(1 - m, 2) * Math.pow(1 - mg, 2 * (k - 1)), 1, 20, ax.X, ax.Y, C.c3, 3, [], 60);
+    dot(g, ax.X(P.k5), ax.Y(Math.pow(1 - m, 2 * P.k5)), 6, C.gap); dot(g, ax.X(P.k5), ax.Y(Math.pow(1 - m, 2) * Math.pow(1 - mg, 2 * (P.k5 - 1))), 6, C.c3); txt(g, '空气隙', ax.X(14), ax.Y(Math.pow(1 - m, 28)) - 10, C.gap, 12.5, 'left', 'bottom', 700); txt(g, '胶合', ax.X(14), ax.Y(0.95), C.c3, 12.5, 'left', 'bottom', 700); }
+});
+
+/* ===================== ⑥ 吸收 ===================== */
+const WIN = [['熔融石英', 0.18, 4.2], ['氧化铝(蓝宝石)', 0.2, 5.5], ['硒化锌', 0.48, 22], ['单晶硅', 1.2, 15], ['单晶锗', 1.8, 23], ['氯化钠', 0.2, 25], ['溴化钾', 0.2, 38], ['溴化铯', 0.2, 55], ['碘化铯', 0.25, 70]];
+const MAT6 = { 'NaCl': [9.6, 22, 23, 35.5], 'MgO': [7.8, 100, 24.3, 16], 'CsI': [6.3, 10, 132.9, 126.9] };
+const lamIR = (K, Mc, Ma) => { const mu = Mc * Ma / (Mc + Ma) * 1.6605e-27; return 2 * PI * 2.998e8 * Math.sqrt(mu / K) * 1e6; };   // μm
+STEPS.push({ tab: ['⑥ 吸收与透明窗口', '朗伯特 · 紫外端 · 红外谐振'], aT: '朗伯特定律:I/I₀ = e^(−αx)', aS: '横轴为厚度(对数),α 选在 10⁻⁴–10⁵ cm⁻¹:空气约 10⁻⁵,玻璃约 10⁻²,金属 10⁴–10⁵', bT: '电介质的透明窗口:左边被电子跃迁(E_g)切掉,右边被离子振动谐振切掉', bS: '灰条:书表 5.2 中部分材料(2 mm 厚透光 > 10% 的范围);蓝条:你设计的材料;红色竖带:可见光 0.39–0.77 μm',
+  enter() { P.la6 = -2; P.lx6 = 0; P.eg6 = 9.6; P.kk6 = 22; P.mc6 = 23; P.ma6 = 35.5; syncCtl(); },
+  ctl: [['la6', '吸收系数 lg α / (cm⁻¹)', -4, 5, 0.1, v => '10^' + f1(v)], ['lx6', '厚度 lg x / cm', -2, 2, 0.05, v => f2(Math.pow(10, v)) + ' cm'], ['eg6', '禁带宽度 E_g / eV', 0.5, 12, 0.1, f1], ['kk6', '离子间力常数 K / (N/m)', 5, 500, 1, v => v], ['mc6', '阳离子质量 M_c / u', 5, 140, 0.5, v => v], ['ma6', '阴离子质量 M_a / u', 5, 140, 0.5, v => v]],
+  btn: Object.entries(MAT6).map(([nm, [eg, k, mc, ma]]) => [nm, () => { P.eg6 = eg; P.kk6 = k; P.mc6 = mc; P.ma6 = ma; syncCtl(); }]),
+  lesson() { const a = Math.pow(10, P.la6), x = Math.pow(10, P.lx6), lu = 1.2398 / P.eg6, li = lamIR(P.kk6, P.mc6, P.ma6); return `<h3>⑥ 介质对光的吸收(5.2.1)</h3>
+<p>光穿过介质会引起价电子跃迁或原子振动而消耗能量;即使不散射的透明介质(玻璃、水溶液)也有能量损失,这就是吸收。取薄层 dx,吸收损失 −dI = αI dx,积分得 I = I₀e^(−αx)(5.16),称${T('朗伯特定律')},α 为${T('吸收系数')},单位 cm⁻¹。空气 α ≈ 10⁻⁵ cm⁻¹,玻璃 ≈ 10⁻² cm⁻¹,金属几万到几十万,所以金属实际上不透明(价电子在未满带,吸收光子后直接碰撞发热)。</p>
+<p><b>吸收与波长。</b>电介质的价电子在满带,可见光光子能量不足以把电子激发到导带,所以可见光区吸收系数很小(图 5.4)。但在紫外区,光子能量达到${T('禁带宽度')} E_g(5.17: E_g = hν = hc/λ)时电子吸收光子跃迁,吸收骤增——${T('紫外吸收端')} λ = hc/E_g(5.18);E_g 越大端点波长越短。书中例:NaCl 的 E_g = 9.6 eV,λ = 6.624×10⁻²⁷×3×10⁸/(9.6×1.602×10⁻¹²) = 0.129 μm,在极远紫外。要求可见光区透明,必须 E_g 大(Si 1.2 eV、Ge 0.75 eV 在可见光区就被吸收)。</p>
+<p>红外区的吸收峰是离子弹性振动与光子辐射谐振消耗能量:ν = (1/2π)√(K(1/M_c + 1/M_a))(5.19),K 与离子间作用力有关。要谐振点远离可见光、透明频率范围宽,需要<b>高 E_g、弱的原子间结合力和大的离子质量</b>——高原子质量的一价碱金属卤化物最优(表 5.2:CsI 0.25–70 μm)。吸收还分${T('选择吸收')}(使透明材料带颜色)和均匀吸收(吸收随厚度增加由灰变黑)。</p>
+<div class="eq">α = ${sci(a)} cm⁻¹,x = ${f2(x)} cm:I/I₀ = e^(−${sci(a * x)}) = <b>${(Math.exp(-a * x) * 100).toFixed(2)}%</b>;吸收衰减到 1/e 的厚度 1/α = ${sci(1 / a)} cm
+E_g = ${f1(P.eg6)} eV → 紫外吸收端 λ = 1.2398/E_g = <b>${lu.toFixed(3)} μm</b>;红外谐振(基频)λ = 2πc√(μ/K) = <b>${li.toFixed(1)} μm</b>(NaCl 约 61 μm)</div>
+<p>注:单谐振子只给出基频位置;实际用来判断透明范围的红外“吸收边”还有多声子吸收,所以表中 NaCl 的上限是 25 μm,比基频短。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -2, x1: 2, y0: 0, y1: 1, xl: 'lg x(cm)', yl: 'I/I₀' }), a = Math.pow(10, P.la6);
+    [[-2, '玻璃 10⁻²'], [4, '金属 10⁴']].forEach(([l, nm], i) => curve(g, lx => Math.exp(-Math.pow(10, l) * Math.pow(10, lx)), -2, 2, ax.X, ax.Y, alpha(C.muted, 0.5), 1.4, [4, 3], 100)); curve(g, lx => Math.exp(-a * Math.pow(10, lx)), -2, 2, ax.X, ax.Y, C.accent, 3.2, [], 160); const v = Math.exp(-a * Math.pow(10, P.lx6)); dot(g, ax.X(P.lx6), ax.Y(v), 7, C.gap); txt(g, `${(v * 100).toFixed(1)}%`, ax.X(P.lx6) + 8, ax.Y(v) - 10, C.gap, 13, 'left', 'bottom', 700); txt(g, '灰虚线:玻璃 α = 10⁻² cm⁻¹ 与金属 α = 10⁴ cm⁻¹', ax.X(1.95), ax.Y(0.92), C.muted, 11.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, L = 120, R = 16, T0 = 14, B0 = 34, pw = W - L - R, X = l => L + (Math.log10(l) + 1) / 3 * pw, rows = WIN.length + 1, rh = (H - T0 - B0) / rows;
+    g.fillStyle = alpha(C.gap, 0.12); g.fillRect(X(0.39), T0, X(0.77) - X(0.39), H - T0 - B0); [0.1, 1, 10, 100].forEach(l => { ln(g, X(l), T0, X(l), H - B0, C.grid, 1); txt(g, l + ' μm', X(l), H - B0 + 6, C.muted, 11, 'center', 'top'); });
+    WIN.forEach(([nm, a, b], i) => { const y = T0 + rh * (i + 0.5); txt(g, nm, L - 6, y, C.ink, 11.5, 'right'); g.fillStyle = alpha(C.muted, 0.55); g.fillRect(X(a), y - rh * 0.28, X(b) - X(a), rh * 0.56); });
+    const y = T0 + rh * (WIN.length + 0.5), lu = 1.2398 / P.eg6, li = lamIR(P.kk6, P.mc6, P.ma6); txt(g, '你设计的材料', L - 6, y, C.accent, 12, 'right', 'middle', 700); if (li > lu) { g.fillStyle = C.accent; g.fillRect(X(clamp(lu, 0.1, 1000)), y - rh * 0.3, X(clamp(li, 0.1, 1000)) - X(clamp(lu, 0.1, 1000)), rh * 0.6); } txt(g, `${lu.toFixed(2)}–${li.toFixed(0)} μm`, X(clamp(li, 0.1, 100)) - 4, y - rh * 0.5, C.accent, 11.5, 'right', 'bottom', 700); }
+});
+
+/* ===================== ⑦ 散射 ===================== */
+function Sfun(d, lam, n21, V) { const R = d / 2, K = 26.4 * mNorm(n21), SG = 3 * K * V / (4 * R), F = Math.pow((n21 * n21 - 1) / (n21 * n21 + 2), 2), SR = 32 * Math.pow(PI, 4) * R * R * R * V / Math.pow(lam, 4) * F; return 1 / (1 / Math.max(SR, 1e-30) + 1 / Math.max(SG, 1e-30)); }   // μm⁻¹
+STEPS.push({ tab: ['⑦ 散射与粒径', '瑞利 · 几何 · d_max'], aT: '散射系数 S 随散射质点直径 d(对数轴)', aS: '小颗粒 S ∝ d³(瑞利),大颗粒 S ∝ 1/d(反射折射);峰值在 d ≈ λ 附近。虚线是两个极限式', bT: 'S 随相对折射率 n₂₁(左)与波长 λ(右)', bS: '折射率差越大散射越强(n₂₁ → 1 时 K → 0 几乎不散射);波长越短散射越强(瑞利区)',
+  enter() { P.lam7 = 0.6; P.n7 = 1.76; P.V7 = 1; P.ld7 = 0; syncCtl(); },
+  ctl: [['ld7', '质点直径 lg d / μm', -2, 1.3, 0.02, v => f3(Math.pow(10, v)) + ' μm'], ['lam7', '波长 λ / μm', 0.39, 0.77, 0.01, f2], ['n7', '相对折射率 n₂₁', 1.0, 2.8, 0.01, f2], ['V7', '体积含量 V / %', 0.05, 10, 0.05, v => f2(v) + '%']],
+  lesson() { const d = Math.pow(10, P.ld7), V = P.V7 / 100, S = Sfun(d, P.lam7, P.n7, V), dm = 4.1 * P.lam7 / (2 * PI * Math.max(P.n7 - 1, 0.01)), reg = d < P.lam7 / 3 ? '瑞利散射区(d &lt; λ/3)' : d > P.lam7 ? '几何(反射折射)区(d > λ)' : '过渡区(Mie 散射为主,书中不展开)'; return `<h3>⑦ 介质对光的散射(5.2.2)</h3>
+<p>材料中有光学性能不均匀的结构(小粒子、光性能不同的晶界相、气孔、夹杂物),光波遇到它们产生的次级波与主波方向不一致、与主波干涉,光偏离原方向,前进方向上的强度因而减弱。对相分布均匀的材料,减弱规律与吸收相同:I = I₀e^(−Sx)(5.20),${T('散射系数')} S 与散射质点的大小、数量、与基体的相对折射率有关;吸收与散射统一:I = I₀e^(−(α+S)x)(5.21)。</p>
+<p>图 5.5 的实验(玻璃中含 1% 体积的 TiO₂ 颗粒,n₂₁ = 1.8,钠 D 线)表明:S 在某个质点直径处出现峰值,峰值直径 d_max = 4.1λ/(2π(n₂₁−1))(5.22)(例中 ≈ 0.48 μm)。<b>d > d_max</b>:反射折射主导(Fresnel 规律),S 正比于质点投影面积 S = KNπR²,代入体积含量 V = (4/3)πR³N 得 S = 3KV/(4R)(5.24)——R 越小、V 越大 S 越大,n₂₁ 越大 K 越大,n₂₁ → 1 时 K → 0。<b>d &lt; λ/3</b>:近似按${T('瑞利散射')}处理,S = 32π⁴R³V/λ⁴·((n₂₁²−1)/(n₂₁²+2))²(5.26)。中间的 d ≈ λ 属 Mie 散射,书中不讨论。总之质点与基体折射率相差越大,散射越严重。</p>
+<div class="eq">d = ${f3(d)} μm,λ = ${f2(P.lam7)} μm,n₂₁ = ${f2(P.n7)},V = ${f2(P.V7)}%:${reg}
+<b>S = ${sci(S * 1000)} mm⁻¹</b>(= ${sci(S * 1e4)} cm⁻¹);穿 1 mm 后剩 ${(Math.exp(-S * 1000) * 100).toFixed(1)}%;书中 d_max 公式给 ${dm.toFixed(2)} μm</div>
+<p>说明:曲线是把书中两个极限式用 1/S = 1/S_R + 1/S_G 平滑连接(补充的示意,峰位置不精确等于 d_max),K 标定为 K = 26.4·((n₂₁−1)/(n₂₁+1))²(使氧化铝中的气孔 n₂₁ = 1.76 时 K ≈ 2,与书中气孔例题相符;书中 K 的具体取值 OCR 不清,按此推断)。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, lam = P.lam7, V = P.V7 / 100, n = P.n7, ymax = Math.max(1e-2, Sfun(lam, lam, n, V) * 1e3 * 3), ax = axes(g, W, H, { x0: -2, x1: 1.3, y0: -6, y1: Math.ceil(Math.log10(ymax)), xl: 'lg d / μm', yl: 'lg S / (mm⁻¹)' }), R = d => d / 2, K = 26.4 * mNorm(n), F = Math.pow((n * n - 1) / (n * n + 2), 2);
+    const lg = v => Math.log10(Math.max(v, 1e-12)); curve(g, l => lg(32 * Math.pow(PI, 4) * Math.pow(R(Math.pow(10, l)), 3) * V / Math.pow(lam, 4) * F * 1000), -2, 1.3, ax.X, ax.Y, alpha(C.c2, 0.6), 1.4, [4, 3], 100); curve(g, l => lg(3 * K * V / (4 * R(Math.pow(10, l))) * 1000), -2, 1.3, ax.X, ax.Y, alpha(C.c3, 0.6), 1.4, [4, 3], 100);
+    curve(g, l => lg(Sfun(Math.pow(10, l), lam, n, V) * 1000), -2, 1.3, ax.X, ax.Y, C.accent, 3.2, [], 140); const dm = 4.1 * lam / (2 * PI * Math.max(n - 1, 0.01)); ln(g, ax.X(Math.log10(dm)), ax.T, ax.X(Math.log10(dm)), ax.T + ax.ph, C.muted, 1, [3, 3]); txt(g, 'd_max', ax.X(Math.log10(dm)) + 3, ax.T + 10, C.muted, 11.5, 'left'); ln(g, ax.X(Math.log10(lam)), ax.T, ax.X(Math.log10(lam)), ax.T + ax.ph, alpha(C.gap, 0.6), 1, [3, 3]); txt(g, 'λ', ax.X(Math.log10(lam)) + 3, ax.T + 26, C.gap, 11.5, 'left');
+    dot(g, ax.X(P.ld7), ax.Y(lg(Sfun(Math.pow(10, P.ld7), lam, n, V) * 1000)), 7, C.gap); txt(g, '蓝虚线:瑞利式(∝d³)', ax.X(-1.95), ax.Y(-0.5), C.c2, 11.5, 'left'); txt(g, '绿虚线:几何式(∝1/d)', ax.X(1.28), ax.Y(-5.3), C.c3, 11.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, hw = W / 2, d = Math.pow(10, P.ld7), V = P.V7 / 100;
+    const a1 = axes(g, hw, H, { x0: 1, x1: 2.8, y0: -8, y1: 2, xl: 'n₂₁', yl: 'lg S / (mm⁻¹)', L: 44, R: 8 }); curve(g, n => Math.log10(Math.max(Sfun(d, P.lam7, n, V) * 1000, 1e-12)), 1.003, 2.8, a1.X, a1.Y, C.accent, 3, [], 100); dot(g, a1.X(P.n7), a1.Y(Math.log10(Math.max(Sfun(d, P.lam7, P.n7, V) * 1000, 1e-12))), 6, C.gap);
+    g.save(); g.translate(hw, 0); const a2 = axes(g, hw, H, { x0: 0.39, x1: 0.77, y0: -8, y1: 2, xl: 'λ / μm', yl: 'lg S', L: 44, R: 8 }); for (let w = 390; w < 770; w += 6) { g.fillStyle = alpha(wl2rgb(w), 0.25); g.fillRect(a2.X(w / 1000), a2.T, a2.X((w + 6) / 1000) - a2.X(w / 1000) + 0.6, a2.ph); } curve(g, l => Math.log10(Math.max(Sfun(d, l, P.n7, V) * 1000, 1e-12)), 0.39, 0.77, a2.X, a2.Y, C.accent, 3, [], 60); dot(g, a2.X(P.lam7), a2.Y(Math.log10(Math.max(Sfun(d, P.lam7, P.n7, V) * 1000, 1e-12))), 6, C.gap); g.restore(); }
+});
+
+/* ===================== ⑧ 透光率总账 ===================== */
+STEPS.push({ tab: ['⑧ 透光率总账', '反射 + 吸收 + 散射'], aT: '光强沿厚度的变化(入射 = 1)', aS: '入口先损失 m;材料内按 e^(−(α+S)z) 衰减;出口再损失 m;最后留下的是真正的透光率', bT: '光到哪里去了:反射、吸收、散射、透过', bS: '上:一次通过的能量去向(堆叠条);下:透光率随厚度,实线计第一次通过、虚线含界面间多次反射(吸收+散射下的精确值)',
+  enter() { P.n8 = 1.5; P.lA8 = -2; P.lS8 = -2; P.x8 = 3; syncCtl(); },
+  ctl: [['n8', '材料折射率 n(周围为空气)', 1.2, 2.8, 0.01, f2], ['lA8', '吸收 lg α / (cm⁻¹)', -3, 1, 0.05, v => sci(Math.pow(10, v))], ['lS8', '散射 lg S / (cm⁻¹)', -3, 1.5, 0.05, v => sci(Math.pow(10, v))], ['x8', '厚度 x / mm', 0.1, 20, 0.1, v => f1(v) + ' mm']],
+  lesson() { const m = mNorm(P.n8), A = Math.pow(10, P.lA8), S = Math.pow(10, P.lS8), x = P.x8 / 10, e = Math.exp(-(A + S) * x), T1 = (1 - m) * (1 - m) * e, Tm = (1 - m) * (1 - m) * e / (1 - m * m * e * e); return `<h3>⑧ 无机材料的透光性(5.2.3)</h3>
+<p>无机材料是多晶多相体系,含杂质、气孔、晶界、微裂纹,光通过时遇到一系列阻碍,所以不像单晶或玻璃那样透光;多数无机材料看上去不透明,主要是<b>散射</b>引起的。${T('透光率')}是综合指标——光通过后剩余光能占入射光能的百分比,可用照度或光电池电流表示。按式 (5.16) 算出的“综合吸收系数”除了吸收,实际还包括散射和两个表面的界面损失 (1−m)²。</p>
+<p>书中图 5.6 追踪一束光穿过厚度 x 的陶瓷片:入射 I₀,左表面反射 m I₀(5.27);进入材料的 I₀(1−m) 经吸收和散射衰减为 I₀(1−m)e^(−(α+S)x)(5.28);到右表面再反射 m 份,透出 I₀(1−m)² e^(−(α+S)x)(5.29)。<b>I/I₀ 才是真实的透光率</b>,其中没计入表面间来回反射后再透出的那部分;这部分与 α、S、表面光洁度、厚度、入射角都有关,无法具体算出,所以实验结果往往偏高。下面分别分析各因素:吸收系数——可见光区电介质的吸收很小,在影响透光率的因素里不占主要地位;反射系数——相对折射率大反射损失大,表面光洁度也影响(下一节漫反射);散射系数——<b>这一因素最影响陶瓷透光率</b>(缺陷、晶粒取向、气孔,接下来三步)。</p>
+<div class="eq">n = ${f2(P.n8)}:m = ${(m * 100).toFixed(2)}%;α = ${sci(A)},S = ${sci(S)} cm⁻¹,x = ${f1(P.x8)} mm → e^(−(α+S)x) = ${e.toFixed(4)}
+第一次通过 T = (1−m)²e^(−(α+S)x) = <b>${(T1 * 100).toFixed(2)}%</b>;含多次反射 T = (1−m)²e^(−(α+S)x)/(1−m²e^(−2(α+S)x)) = ${(Tm * 100).toFixed(2)}%</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, m = mNorm(P.n8), a = Math.pow(10, P.lA8) + Math.pow(10, P.lS8), x = P.x8 / 10, ax = axes(g, W, H, { x0: -0.25, x1: 1.25, y0: 0, y1: 1.05, xl: '位置 z / x(0 = 入口面,1 = 出口面)', yl: '光强 / I₀' });
+    g.fillStyle = alpha(C.c2, 0.12); g.fillRect(ax.X(0), ax.T, ax.X(1) - ax.X(0), ax.ph); const e = Math.exp(-a * x), pts = [[ax.X(-0.25), ax.Y(1)], [ax.X(0), ax.Y(1)], [ax.X(0), ax.Y(1 - m)]]; for (let i = 0; i <= 40; i++) { const z = i / 40; pts.push([ax.X(z), ax.Y((1 - m) * Math.exp(-a * x * z))]); } pts.push([ax.X(1), ax.Y((1 - m) * (1 - m) * e)], [ax.X(1.25), ax.Y((1 - m) * (1 - m) * e)]); poly(g, pts, C.accent, 3.2);
+    txt(g, `入口反射 −${(m * 100).toFixed(1)}%`, ax.X(0) - 6, ax.Y(1 - m / 2) - 14, C.gap, 12, 'right', 'bottom', 700); txt(g, `出口反射`, ax.X(1) + 6, ax.Y((1 - m) * e) - 2, C.gap, 12, 'left', 'bottom', 700); txt(g, `透过 ${((1 - m) * (1 - m) * e * 100).toFixed(1)}%`, ax.X(1.24), ax.Y((1 - m) * (1 - m) * e) + 8, C.accent, 13, 'right', 'top', 700); txt(g, '材料内部:吸收 + 散射指数衰减', ax.X(0.5), ax.Y(0.04), C.c2, 12, 'center'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, m = mNorm(P.n8), A = Math.pow(10, P.lA8), S = Math.pow(10, P.lS8), x = P.x8 / 10, e = Math.exp(-(A + S) * x), loss = (1 - m) * (1 - e), parts = [['反射', m + (1 - m) * e * m, C.gap], ['吸收', loss * A / (A + S), C.c2], ['散射', loss * S / (A + S), C.c3], ['透过', (1 - m) * (1 - m) * e, C.accent]], bx = 20, bw = W - 40, by = 22, bh = 34; let cx0 = bx;
+    parts.forEach(([nm, v, col]) => { const w = v * bw; g.fillStyle = col; g.fillRect(cx0, by, w, bh); if (w > 46) txt(g, nm + ' ' + (v * 100).toFixed(1) + '%', cx0 + w / 2, by + bh / 2, '#fff', 11.5, 'center', 'middle', 700); cx0 += w; }); txt(g, parts.map(p => p[0] + ' ' + (p[1] * 100).toFixed(1) + '%').join('  '), W / 2, by + bh + 14, C.muted, 11.5, 'center');
+    const y0 = 100, ax = (g.save(), g.translate(0, y0), axes(g, W, H - y0, { x0: 0, x1: 20, y0: 0, y1: 1, xl: '厚度 x / mm', yl: '透光率', B: 26 })); curve(g, xx => (1 - m) * (1 - m) * Math.exp(-(A + S) * xx / 10), 0, 20, ax.X, ax.Y, C.accent, 3, [], 80); curve(g, xx => { const ee = Math.exp(-(A + S) * xx / 10); return (1 - m) * (1 - m) * ee / (1 - m * m * ee * ee); }, 0, 20, ax.X, ax.Y, C.c3, 2, [5, 3], 80); dot(g, ax.X(P.x8), ax.Y((1 - m) * (1 - m) * e), 6, C.gap); g.restore(); }
+});
+
+/* ===================== ⑨ 多晶的晶界双折射 ===================== */
+const GBM = { '金红石 TiO₂': [2.567, 2.854], '氧化铝 Al₂O₃': [1.760, 1.768], '石英': [1.543, 1.552], '方解石': [1.658, 1.486] };
+STEPS.push({ tab: ['⑨ 晶界双折射', '金红石不透光 · 氧化铝透光'], aT: '光穿过一排晶粒:相邻晶粒光轴垂直,每过一个晶界损失 m', aS: '细线条表示光强;光轴取相互垂直(书中的最坏情形),晶界越多、双折射越大,剩余光越少', bT: '剩余光强 (1−m)^(x/d) 随晶粒尺寸 d', bS: '实线为当前材料,灰线为另外几种;晶粒越大晶界越少,透光越好(但仍受气孔等影响)',
+  enter() { P.no9 = 1.760; P.ne9 = 1.768; P.ld9 = 1; P.x9 = 2; syncCtl(); },
+  ctl: [['no9', 'n_o', 1.3, 3.0, 0.001, f3], ['ne9', 'n_e', 1.3, 3.0, 0.001, f3], ['ld9', '晶粒直径 lg d / μm', 0, 2, 0.02, v => f1(Math.pow(10, v)) + ' μm'], ['x9', '厚度 x / mm', 0.2, 10, 0.1, v => f1(v) + ' mm']],
+  btn: Object.entries(GBM).map(([nm, [no, ne]]) => [nm, () => { P.no9 = no; P.ne9 = ne; if (no > 2) { P.ld9 = Math.log10(3); P.x9 = 3; } else { P.ld9 = 1; P.x9 = 2; } syncCtl(); }]),
+  lesson() { const r = Math.max(P.no9, P.ne9) / Math.min(P.no9, P.ne9), m = mNorm(r), N = P.x9 * 1000 / Math.pow(10, P.ld9), Tg = Math.pow(1 - m, N); return `<h3>⑨ 晶粒排列方向与双折射的影响(5.2.3 之 3 (2))</h3>
+<p>如果材料不是各向同性的立方晶体或玻璃态,就存在双折射。多晶无机材料中相邻晶粒的结晶取向不一定一致,晶粒之间产生折射率差别,在晶界处引起反射和散射损失。书中图 5.7 取两个相邻晶粒的光轴互相垂直:光沿左晶粒光轴射入,左晶粒中只有常光 n_o;右晶粒光轴垂直于入射光,所以对该光仍有 n_o 和 n_e 两种。左晶粒的 n_o 与右晶粒的 n_o 之比为 1,无反射损失;但与右晶粒的 n_e 之比为 n_e/n_o,形成相对折射率,于是有 m = ((n_e/n_o − 1)/(n_e/n_o + 1))²,引起相当可观的晶界散射损失。所以对多晶无机材料,<b>影响透光率的主要因素在于组成晶体的双折射率</b>。</p>
+<p><b>金红石</b>(n_e = 2.854,n_o = 2.567):m = ((2.854/2.567 − 1)/(2.854/2.567 + 1))² = 2.8×10⁻³,看似不大,但材料厚 3 mm、平均晶粒 3 μm,理论上有约 1000 个晶界,剩余光 (1−m)^1000 = 0.06;而且 n₂₁ 大 K 也大(散射系数大),所以金红石瓷不透光、不能做透明陶瓷。<b>α-Al₂O₃</b>(n_o = 1.760,n_e = 1.768):m = 5.14×10⁻⁶;厚 2 mm、晶粒 10 μm 有约 200 个晶界,剩余光 (1−m)²⁰⁰ = 0.99897,损失并不大;散射方面 n₂₁ ≈ 1.768/1.760 ≈ 1,K ≈ 0,S ≈ 0——所以氧化铝陶瓷可以做成透光率很高的灯管。石英玻璃、微晶玻璃同理透光率高;MgO、Y₂O₃ 等立方晶系材料本身无双折射、透明度高,若晶界玻璃相折射率与主晶相差不多可望得到透明陶瓷,但相当不容易做到。多晶陶瓷透光率远不如同成分玻璃,是因为玻璃内没有晶界反射和散射。</p>
+<div class="eq">n_e/n_o = ${r.toFixed(4)} → m = ${sci(m)};d = ${f1(Math.pow(10, P.ld9))} μm,x = ${f1(P.x9)} mm → 晶界数 N = x/d = ${f0(N)};剩余光强 (1−m)^N = <b>${(Tg * 100).toFixed(2)}%</b></div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, r = Math.max(P.no9, P.ne9) / Math.min(P.no9, P.ne9), m = mNorm(r), ng = 9, x0 = 30, gw = (W - 60) / ng, cy = H / 2;
+    for (let i = 0; i < ng; i++) { const px = x0 + i * gw; g.fillStyle = alpha(i % 2 ? C.c3 : C.c2, 0.16); g.fillRect(px, cy - 60, gw, 120); ln(g, px, cy - 60, px, cy + 60, C.muted, 1); const ax = i % 2 ? [0, 1] : [1, 0]; arrow(g, px + gw / 2 - ax[0] * 14, cy + 44 - ax[1] * 14 - (i % 2 ? 0 : 0), px + gw / 2 + ax[0] * 14, cy + 44 + ax[1] * 14 - 0, alpha(C.ink, 0.7), 1.8); }
+    txt(g, '↔ / ↕:各晶粒光轴方向(相邻垂直)', W / 2, cy + 82, C.muted, 11.5, 'center'); let I = 1; for (let i = 0; i < ng; i++) { const px = x0 + i * gw, I2 = I * (1 - m * 3), lw = Math.max(0.6, 8 * I); ln(g, px, cy - 14, px + gw, cy - 14, alpha(C.accent, 0.4 + 0.6 * I), lw); I = I2 < 0 ? 0 : I2; }
+    txt(g, `每个晶界 m = ${sci(m)}(此处为了看得见,图中衰减按 3m 夸大)`, W / 2, 20, C.muted, 12, 'center'); pill(g, `真实:${f0(P.x9 * 1000 / Math.pow(10, P.ld9))} 个晶界 → 剩 ${(Math.pow(1 - m, P.x9 * 1000 / Math.pow(10, P.ld9)) * 100).toFixed(1)}%`, W / 2, H - 22, C.gap, 'center', 13); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 2, y0: 0, y1: 1, xl: 'lg d / μm', yl: '剩余光强' }), cur = (no, ne, l) => Math.pow(1 - mNorm(Math.max(no, ne) / Math.min(no, ne)), P.x9 * 1000 / Math.pow(10, l));
+    Object.entries(GBM).forEach(([nm, [no, ne]]) => { curve(g, l => cur(no, ne, l), 0, 2, ax.X, ax.Y, alpha(C.muted, 0.55), 1.4, [4, 3], 80); txt(g, nm, ax.X(1.98), ax.Y(cur(no, ne, 1.98)) - 4, C.muted, 11, 'right', 'bottom'); }); curve(g, l => cur(P.no9, P.ne9, l), 0, 2, ax.X, ax.Y, C.accent, 3.2, [], 100); dot(g, ax.X(P.ld9), ax.Y(cur(P.no9, P.ne9, P.ld9)), 7, C.gap); }
+});
+
+/* ===================== ⑩ 气孔与提高透光性措施 ===================== */
+const nAl = 1.76, T0max = Math.pow(1 - mNorm(nAl), 2);
+STEPS.push({ tab: ['⑩ 气孔 · 提高透光性', '纯度 · MgO · 热压'], aT: '氧化铝中气孔对透光率的影响:T 随气孔半径 R', aS: '大气孔(R ≫ λ)最伤透光;把气孔缩到几十 nm 以下进入瑞利区,散射几乎消失 —— 书中两个算例:R=2 μm,V=0.2% 剩 1%;R=5 nm,V=0.63% 剩 99.4%', bT: '晶界相折射率 vs 主晶相:相对反射 m(×10⁻⁴)', bS: 'MgO 在晶界生成尖晶石(n = 1.72)而 Al₂O₃ 为 1.76;加 Y₂O₃/La₂O₃ 固溶使尖晶石 n 趋近 1.76,界面反射/散射降低',
+  enter() { P.V10 = 0.2; P.lR10 = Math.log10(2); P.x10 = 3; P.ns10 = 1.72; syncCtl(); },
+  ctl: [['V10', '气孔体积含量 V / %', 0.01, 5, 0.01, v => f2(v) + '%'], ['lR10', '气孔半径 lg R / μm', -2.3, 0.7, 0.02, v => f3(Math.pow(10, v)) + ' μm'], ['x10', '厚度 x / mm', 0.5, 6, 0.1, v => f1(v) + ' mm'], ['ns10', '晶界尖晶石折射率 n', 1.6, 1.8, 0.002, f3]],
+  btn: [['普通烧结(书例)', () => { P.V10 = 0.2; P.lR10 = Math.log10(2); P.x10 = 3; syncCtl(); }], ['真空/热压后微气孔(书例)', () => { P.V10 = 0.63; P.lR10 = Math.log10(0.005); P.x10 = 2; syncCtl(); }], ['掺 Y₂O₃ 后尖晶石 n→1.76', () => { P.ns10 = 1.757; syncCtl(); }]],
+  lesson() { const R = Math.pow(10, P.lR10), V = P.V10 / 100, S = Sfun(2 * R, 0.6, nAl, V) * 1000, Tt = T0max * Math.exp(-S * P.x10), mgb = mNorm(nAl / P.ns10); return `<h3>⑩ 气孔的散射与提高透光性的措施(5.2.3 之 3 (3)、5.2.4)</h3>
+<p><b>气孔。</b>晶粒内部和晶界玻璃相中的气孔构成第二相,折射率 ≈ 1,相对折射率 n₂₁ 约等于材料自己的 n,很大,所以反射和散射损失远大于杂质、晶粒取向等因素;一般陶瓷气孔直径约 1 μm,大于可见光波长,按式 (5.24) 计算。书例:含气孔 0.2%(体积)、气孔(取 R = 2 μm)、K ≈ 2:S = K·3V/(4R) = 1.5 mm⁻¹;厚 3 mm,I = I₀e^(−1.5×3) = 0.011 I₀,剩余光只有约 1%。反之用真空干压成型、等静压消除大气孔,只剩 0.01 μm 的微气孔(d &lt; λ/3,瑞利区),如 Al₂O₃ 晶粒小于 λ/3、气孔 0.63% 时,按 (5.26) 得 S = 0.0032 mm⁻¹(本页用 R = 5 nm、λ = 0.6 μm、n₂₁ = 1.76 复算得 3.2×10⁻³ mm⁻¹,与书一致),厚 2 mm,I = I₀e^(−0.0032×2) = 0.994,仍是透光材料。</p>
+<p><b>提高透光性措施(5.2.4)</b>:(1) <b>提高原料纯度</b>——杂质形成异相、折射率与基体不同,成为散射中心,尺度近波长时 S 达峰;还要求杂质在使用波段吸收系数不出现峰值,E_g 尽可能大。(2) <b>掺外加剂降低气孔率</b>:影响透光的主要是气孔,闭孔在烧结阶段生成(晶粒长大把气孔赶到晶界或包进晶内)。Coble 在 Al₂O₃ 中加少量 MgO 抑制晶粒长大,新生晶粒表面形成低黏度的${T('尖晶石')} MgO·Al₂O₃,阻碍晶粒迅速长大又让气泡有时间逸出,透明度增大;但尖晶石 n = 1.72 &lt; Al₂O₃ 的 1.76,与 Al₂O₃ 界面 n₂₁ ≠ 1 要增加反射散射,所以 MgO 不能多,适宜量约占 Al₂O₃ 的 0.05–0.5 wt%。进一步再加 Y₂O₃、La₂O₃ 固溶于尖晶石:据 Lorentz–Lorenz 公式离子半径越大极化率越大 n 越大(Mg²⁺ 0.65 Å,Y³⁺ 0.93 Å,La³⁺ 1.15 Å),尖晶石的 n 就上升到接近 1.76,晶界反射散射减少。(3) <b>工艺措施</b>:${T('热压')}比普通烧结更易排除气孔,热等静压更好;热锻时用高温大压力使坯体塑性变形,晶粒光轴趋于平行,晶界上折射率变一致,所得 Al₂O₃ 陶瓷相当透明(呼应上一步)。</p>
+<div class="eq">R = ${f3(R)} μm,V = ${f2(P.V10)}%,x = ${f1(P.x10)} mm:S = ${sci(S)} mm⁻¹;T = (1−m)²e^(−Sx) = ${(T0max * 100).toFixed(1)}% × ${(Math.exp(-S * P.x10) * 100).toFixed(2)}% = <b>${(Tt * 100).toFixed(2)}%</b>(上限 ${(T0max * 100).toFixed(1)}% 是氧化铝两个表面的反射)
+晶界 Al₂O₃/尖晶石(n = ${f3(P.ns10)}):m = ${sci(mgb)}(n = 1.72 时 1.3×10⁻⁴)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, V = P.V10 / 100, ax = axes(g, W, H, { x0: -2.3, x1: 0.7, y0: 0, y1: 1, xl: 'lg R / μm', yl: '透光率' }), Tf = l => T0max * Math.exp(-Sfun(2 * Math.pow(10, l), 0.6, nAl, V) * 1000 * P.x10);
+    curve(g, Tf, -2.3, 0.7, ax.X, ax.Y, C.accent, 3.2, [], 140); ln(g, ax.X(Math.log10(0.2)), ax.T, ax.X(Math.log10(0.2)), ax.T + ax.ph, C.muted, 1, [3, 3]); txt(g, 'λ/3', ax.X(Math.log10(0.2)) + 3, ax.T + 10, C.muted, 11.5, 'left'); dot(g, ax.X(P.lR10), ax.Y(Tf(P.lR10)), 7, C.gap); txt(g, `${(Tf(P.lR10) * 100).toFixed(1)}%`, ax.X(P.lR10) + 8, ax.Y(Tf(P.lR10)) - 10, C.gap, 13, 'left', 'bottom', 700); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 1.6, x1: 1.8, y0: 0, y1: 4, xl: '晶界相(尖晶石)折射率 n', yl: 'm ×10⁻⁴' }); curve(g, n => mNorm(nAl / n) * 1e4, 1.6, 1.8, ax.X, ax.Y, C.accent, 3, [], 100); [[1.72, 'MgO 单独:1.72', C.gap], [1.757, '+Y₂O₃/La₂O₃ 后接近 1.76', C.c3]].forEach(([n, lb, col], i) => { ln(g, ax.X(n), ax.T, ax.X(n), ax.T + ax.ph, alpha(col, 0.7), 1, [3, 3]); txt(g, lb, ax.X(n) + (n > 1.74 ? -4 : 4), ax.T + 12 + i * 16, col, 11.5, n > 1.74 ? 'right' : 'left', 'middle', 600); }); dot(g, ax.X(P.ns10), ax.Y(Math.min(mNorm(nAl / P.ns10) * 1e4, 4)), 7, C.ink); }
+});
+
+/* ================= 框架 ================= */
+let cur = 0;
+$('tabs').innerHTML = STEPS.map((s, i) => `<button class="tab" data-s="${i}" aria-pressed="${i === 0}">${s.tab[0]}<small>${s.tab[1]}</small></button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setStep(+b.dataset.s); });
+function setStep(i) {
+  cur = i; const s = STEPS[i];
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === i)));
+  $('aTitle').textContent = s.aT; $('aSub').textContent = s.aS; $('bTitle').textContent = s.bT; $('bSub').textContent = s.bS;
+  if (typeof refreshLesson === 'function') refreshLesson(); else $('lesson').innerHTML = s.lesson(); if (typeof buildOps === 'function') buildOps(); if (s.enter) s.enter.call(s);
+  $('ctl').innerHTML = (s.ctl || []).map(([k, l, mn, mx, st]) => `<div class="field"><label for="c_${k}">${l}</label><output id="o_${k}"></output><input id="c_${k}" data-k="${k}" type="range" min="${mn}" max="${mx}" step="${st}"></div>`).join('');
+  $('btns').innerHTML = (s.btn || []).map(([l], j) => `<button class="btn" data-b="${j}">${l}</button>`).join('');
+  $('read').hidden = true;
+  syncCtl();
+}
+$('ctl').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; P[k] = +e.target.value; if (k === 'a' || k === 'xi') getJ(); P.wanAuto = false; P.siAuto = false; if (k === 'pathS') P.playing = false; syncCtl(); });
+$('btns').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; STEPS[cur].btn[+b.dataset.b][1](); });
+function syncCtl(quiet) { (STEPS[cur].ctl || []).forEach(([k, , , , , f]) => { const el = $('c_' + k); if (!el) return; if (!quiet || document.activeElement !== el) el.value = P[k]; $('o_' + k).textContent = f(P[k]); }); }
+$('cvA').addEventListener('click', e => { const s = STEPS[cur]; if (!s.click) return; const r = e.currentTarget.getBoundingClientRect(); s.click.call(s, e.clientX - r.left, e.clientY - r.top); });
+
+{ const c = $('cvA'); let dn = false;
+  const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', e => { const s = STEPS[cur]; if (!s.drag) return; dn = true; c.setPointerCapture(e.pointerId); s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointermove', e => { const s = STEPS[cur]; c.style.cursor = s.drag ? 'crosshair' : 'default'; if (dn && s.drag) s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointerup', () => dn = false); c.addEventListener('pointercancel', () => dn = false); }
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; P.t += dt;
+  const s = STEPS[cur]; if (s.tick) s.tick.call(s, dt);
+  if (cvs.cvA.w) s.drawA.call(s, begin('cvA')); if (cvs.cvB.w) s.drawB.call(s, begin('cvB'));
+  requestAnimationFrame(frame);
+}
+const themeRefresh = () => readColors();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeRefresh);
+new MutationObserver(themeRefresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+readColors(); setStep(0); requestAnimationFrame(frame);
+
+var refreshLesson = function () { $('lesson').innerHTML = STEPS[cur].lesson(); };
+$('ctl').addEventListener('input', e => { if (e.target.dataset.k) refreshLesson(); });
+window.sim = { P, STEPS, setStep, nLL, Sfun, mNorm, fres };
+})();
+</script>
+
+</body>
+</html>
